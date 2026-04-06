@@ -1,0 +1,219 @@
+===============================================================
+PAPER TITLE
+===============================================================
+
+Performance Comparison of Machine Learning Approaches for Groundwater Quality Assessment
+
+===============================================================
+DATA SET
+===============================================================
+
+The dataset used in this study was obtained from the official reports of the
+Central Groundwater Board (CGWB), Government of India.
+
+Location:
+C:\Users\user\Desktop\Jasika\RawData
+
+Year-wise Data Structure:
+
+2019
+Well_ID, S. No., State, District, Block, Village, Latitude, Longitude, Year,
+pH, EC (µS/cm), CO3, HCO3, Cl, SO4, NO3, PO4, TH, Ca, Mg, Na, K, F, TDS, SiO2
+
+2020
+Well_ID, S. No., State, District, Taluka, Site, Latitude, Longitude, Year,
+pH, EC, CO3, HCO3, Cl, SO4, NO3, PO4, TH, Ca, Mg, Na, K, F, TDS, SiO2
+
+2021
+Well_ID, S. No., State, District, Block, Location, Latitude, Longitude, Year,
+pH, EC, CO3, HCO3, Cl, SO4, NO3, PO4, TH, Ca, Mg, Na, K, F, SiO2, TDS, U
+
+2022
+Sl_No, GEMS_ID, State, District, Block, Location, Longitude, Latitude, Year,
+pH, EC, CO3, HCO3, Cl, SO4, NO3, PO4, TH, Ca, Mg, Na, K, F, SiO2, TDS, U
+
+2023 (Test Dataset)
+S. No., State, District, Location, Longitude, Latitude, Year,
+pH, EC, CO3, HCO3, Cl, F, SO4, NO3, PO4, TH, Ca, Mg, Na, K, Fe, As, U
+
+===============================================================
+TOTAL NUMBER OF ROWS
+===============================================================
+Year	Rows
+2019	13,549
+2020	6,983
+2021	9,059
+2022	13,600
+2023	16,776
+===============================================================
+MERGED DATASET (2019–2022)
+===============================================================
+
+The datasets from 2019 to 2022 were manually merged and standardized into a unified structure.
+
+Location:
+C:\Users\user\Desktop\Jasika\MergeDataManual
+
+Total Rows: 43,191
+
+Final Features:
+Well_ID, Serial Number, State, District, Block, Village, Latitude, Longitude, Year,
+pH, EC, CO3, HCO3, Cl, SO4, NO3, PO4, TH, Ca, Mg, Na, K, F, TDS, SiO2
+
+===============================================================
+KEY DECISIONS (UPDATED & CORRECTED)
+===============================================================
+✅ 1. Standard-Based Evaluation
+
+Water quality classification is performed using:
+
+Bureau of Indian Standards (BIS) — threshold limits
+Central Pollution Control Board (CPCB) — parameter weights
+✅ 2. Temporal Train-Test Split
+Training Data: 2019–2022
+Testing Data: 2023
+
+👉 This ensures:
+
+No data leakage
+Real-world generalization
+Strong experimental validity
+✅ 3. Science-First Pipeline (CRITICAL CORRECTION)
+
+⚠️ Important Fix:
+
+Water Quality Index (WQI) is computed using RAW (unscaled) data.
+Feature scaling is applied only after labeling for machine learning.
+
+===============================================================
+PAPER STRUCTURE (IEEE FORMAT)
+===============================================================
+Abstract
+Introduction (Research Gap + Motivation)
+Literature Review (Paragraph + Comparative Table)
+Methodology
+Dataset Description
+Preprocessing
+Model Development
+Results & Discussion
+Conclusion
+Future Work
+===============================================================
+EXECUTION PLAN (FINAL CORRECTED PIPELINE)
+===============================================================
+Raw Data
+→ Data Cleaning (units, missing values, duplicates)
+→ Data Standardization (column alignment, NOT scaling)
+→ WQI Calculation (BIS + CPCB on RAW values)
+→ Label Generation (Good / Permissible / Unsafe)
+→ Dual Dataset Creation:
+      Dataset A (with TDS)
+      Dataset B (without TDS)
+→ Feature Scaling (for ML only)
+→ Train Models (2019–2022)
+→ Test Models (2023)
+→ Apply ML Algorithms (RF, XGBoost, LightGBM, LR)
+→ Model Evaluation (Accuracy, F1, RMSE)
+→ Spatial Analysis (with vs without Latitude/Longitude)
+→ SHAP Analysis (with critical interpretation)
+→ Comparative Analysis → Paper
+===============================================================
+HANDLING MISSING DATA AND DUAL DATASET STRATEGY
+===============================================================
+
+A major challenge in the dataset is the high level of missing values in certain parameters, particularly Total Dissolved Solids (TDS) (~48.45%).
+
+To address this, a dual dataset strategy is adopted:
+
+🔹 Dataset A (High-Quality Dataset)
+Includes only samples with complete TDS values
+Provides full hydrochemical representation
+Smaller dataset size
+🔹 Dataset B (High-Quantity Dataset)
+Excludes TDS feature entirely
+Retains all samples
+Larger dataset size
+Reduced feature completeness
+🔹 Research Contribution
+
+This approach enables:
+
+Evaluation of TDS importance
+Analysis of missing data impact
+Study of data quality vs quantity trade-off
+Assessment of model robustness under incomplete data
+
+👉 This transforms a limitation into a research contribution
+
+===============================================================
+METHODOLOGY (CORE SCIENTIFIC COMPONENT)
+===============================================================
+🔹 Water Quality Index (WQI) Calculation
+
+WQI is computed using:
+
+BIS permissible limits (Si)
+CPCB weights (Wi)
+Formula:
+Qi = (Ci / Si) × 100
+WQI = Σ(Wi × Qi) / Σ(Wi)
+
+Where:
+
+Ci = observed concentration
+Si = standard limit
+Wi = weight of parameter
+🔹 Classification
+WQI Range	Water Quality
+< 50	Good
+50–100	Permissible
+> 100	Unsafe
+===============================================================
+MODEL DEVELOPMENT
+===============================================================
+
+The following machine learning models are used:
+
+Random Forest
+XGBoost
+LightGBM
+Logistic Regression (baseline)
+===============================================================
+ADVANCED ANALYSIS (KEY STRENGTH)
+===============================================================
+🔹 1. Spatial Analysis
+
+Two experiments are conducted:
+
+Model with spatial features (Latitude, Longitude)
+Model without spatial features
+
+👉 Used to evaluate spatial influence on predictions
+
+🔹 2. Explainability (SHAP)
+
+SHAP is used to interpret model predictions.
+
+However, results are critically analyzed to account for:
+
+Spatial bias
+Feature correlation
+Overestimation of importance
+🔹 Key Insight (IEEE-Level)
+
+Models incorporating spatial features may exhibit improved performance due to spatial autocorrelation rather than true hydrochemical relationships.
+
+===============================================================
+IMPORTANT LINK
+===============================================================
+
+Overleaf Project:
+https://www.overleaf.com/project/69aa713c7ea9405cb6b2dca9
+
+===============================================================
+REFERENCE
+===============================================================
+
+[1] S. Bedi, A. Samal, C. Ray, and D. Snow,
+"Comparative evaluation of machine learning models for groundwater quality assessment,"
+Environmental Monitoring and Assessment, vol. 192, no. 12, p. 776, 2020.

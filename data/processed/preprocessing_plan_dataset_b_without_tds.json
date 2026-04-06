@@ -1,0 +1,24 @@
+{
+  "median": [
+    "Latitude",
+    "Longitude",
+    "pH",
+    "EC",
+    "CO3",
+    "HCO3",
+    "Cl",
+    "SO4",
+    "NO3",
+    "TH",
+    "Ca",
+    "Mg",
+    "Na",
+    "K",
+    "F"
+  ],
+  "knn": [],
+  "keep": [
+    "PO4",
+    "SiO2"
+  ]
+}

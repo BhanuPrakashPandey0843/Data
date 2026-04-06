@@ -1,0 +1,164 @@
+GROUNDWATER ML PIPELINE - FULL AUDIT REPORT
+Project: Performance Comparison of Machine Learning Approaches for Groundwater Quality Assessment
+Date: 2026-04-06
+Workspace: C:\Users\user\Desktop\Jasika
+
+====================================================
+1) EXECUTIVE SUMMARY
+====================================================
+This audit confirms that the end-to-end data pipeline was executed successfully and is now training-ready for temporal ML experiments.
+
+Pipeline order executed (strict, leakage-safe):
+1. Raw ingestion and cleaning
+2. Column harmonization and coordinate fixing
+3. WQI computation on raw values
+4. Label generation
+5. Dual dataset generation (A with TDS, B without TDS)
+6. Leakage-safe imputation and scaling (train-only fit)
+7. Train/test artifact generation
+8. Data study summary and reporting
+
+Primary conclusion:
+- Dataset B (without TDS) is fully ready and valid for 2019-2022 train -> 2023 test experiments.
+- Dataset A is valid for training-side quality analysis, but 2023 has no TDS, therefore Dataset A test split is empty by design.
+
+====================================================
+2) TASKS COMPLETED
+====================================================
+A) Data extraction and source preparation
+- Converted merged 2019-2022 workbook into machine-readable CSV.
+- Extracted 2023 tables from PDF into machine-readable CSV.
+
+B) Data cleaning implementation
+- Standardized inconsistent column names into final schema:
+  [Well_ID, State, District, Latitude, Longitude, Year, pH, EC, CO3, HCO3, Cl, SO4, NO3, PO4, TH, Ca, Mg, Na, K, F, TDS, SiO2]
+- Converted BDL-style values (e.g., <0.1) to numeric safely.
+- Kept missing data as NaN (no imputation in cleaning).
+- Added DMS-to-decimal coordinate conversion.
+- Added latitude/longitude swap correction.
+- Merged and saved cleaned temporal splits.
+
+C) WQI and labeling implementation
+- BIS standards applied:
+  pH=8.5, TDS=500, NO3=45, F=1.0, Cl=250, SO4=200, TH=200
+- CPCB-style weights applied.
+- Computed per-row WQI using available (non-missing) parameters only.
+- Assigned labels:
+  Safe (2): WQI < 50
+  Permissible (1): 50 <= WQI <= 100
+  Unsafe (0): WQI > 100
+
+D) Preprocessing implementation (anti-leakage)
+- Dataset A: rows with TDS present.
+- Dataset B: TDS dropped, all rows retained.
+- Missing-value strategy:
+  <5% missing -> median imputation
+  5-20% -> KNN imputation
+  >20% -> retained as NaN and logged
+- StandardScaler fit on train only, then applied to test.
+- Saved fitted artifacts (medians, scalers, preprocessing plans).
+
+E) Reporting and validation
+- Generated data study summary and markdown report.
+- Verified all expected processed files exist.
+
+====================================================
+3) FINAL OUTPUT INVENTORY (PROCESSED)
+====================================================
+Path: C:\Users\user\Desktop\Jasika\data\processed
+
+- cleaned_2019_2022.parquet                  rows=41907, cols=22
+- cleaned_2023.parquet                       rows=16776, cols=22
+- labeled_2019_2022_with_wqi.parquet         rows=41907, cols=24
+- labeled_2023_with_wqi.parquet              rows=16776, cols=24
+- dataset_a_with_tds_train.parquet           rows=21399, cols=19
+- dataset_a_with_tds_test.parquet            rows=0, cols=19
+- dataset_b_without_tds_train.parquet        rows=41907, cols=18
+- dataset_b_without_tds_test.parquet         rows=16776, cols=18
+
+Supporting artifacts:
+- cleaning_profile.json
+- preprocessing_plan_dataset_a_with_tds.json
+- preprocessing_plan_dataset_b_without_tds.json
+- median_values_*.joblib
+- scaler_*.joblib
+
+====================================================
+4) SAMPLE RESULTS (EVIDENCE)
+====================================================
+4.1 Sample training rows (from labeled_2019_2022_with_wqi.parquet)
+Year | State              | District | pH   | EC   | TDS  | WQI    | Label
+2019 | Himachal Pradesh   | Solan    | 8.44 | 299  | NaN  | 31.13  | 2
+2019 | Himachal Pradesh   | Solan    | 8.12 | 715  | NaN  | 65.68  | 1
+2019 | Himachal Pradesh   | Kangra   | 8.45 | 330  | NaN  | 45.45  | 2
+
+4.2 Sample test rows (from labeled_2023_with_wqi.parquet)
+Year | State                         | District                | pH   | EC    | TDS  | WQI    | Label
+2023 | Andaman & Nicobar Islands    | North & Middle Andaman  | 8.19 | 473   | NaN  | 36.61  | 2
+2023 | Andaman & Nicobar Islands    | North & Middle Andaman  | 8.07 | 487   | NaN  | 28.16  | 2
+2023 | Andaman & Nicobar Islands    | North & Middle Andaman  | 8.13 | 457   | NaN  | 37.71  | 2
+
+4.3 Label distributions
+Train (2019-2022):
+- Permissible (1): 17533
+- Safe (2): 13838
+- Unsafe (0): 10524
+- NaN label: 12
+
+Test (2023):
+- Permissible (1): 6794
+- Safe (2): 4666
+- Unsafe (0): 3799
+- NaN label: 1517
+
+====================================================
+5) AUDIT FINDINGS (QUALITY + RISKS)
+====================================================
+Finding 1 (Expected/Scientific): Dataset A test split is empty.
+Reason:
+- 2023 source schema does not contain TDS.
+Impact:
+- Dataset A cannot be used for direct temporal evaluation on 2023.
+Action:
+- Use Dataset B for primary temporal benchmark.
+- Keep Dataset A for training-side quality-vs-quantity analysis.
+
+Finding 2 (Data extraction quality risk): Some 2023 numeric fields may include PDF parsing artifacts.
+Example:
+- One sample EC value appears as 25395 where nearby records are much smaller.
+Likely cause:
+- PDF table extraction/OCR artifact merged value fragments.
+Impact:
+- Potential outliers in 2023 features.
+Action recommended:
+- Add post-extraction validation rules (range checks, quantile clipping review flags, manual spot-check on suspicious rows).
+
+Finding 3 (High missingness parameters):
+- PO4 and SiO2 remain high-missing in multiple years.
+Handling status:
+- Correctly retained as NaN in cleaning and processed with configured strategy later.
+
+====================================================
+6) COMPLIANCE CHECKLIST AGAINST REQUEST
+====================================================
+[PASS] No scaling/normalization before labeling
+[PASS] WQI computed on raw values
+[PASS] Train-test temporal separation preserved
+[PASS] Leakage-safe scaler fitting (train only)
+[PASS] Missing values not imputed during cleaning
+[PASS] Modular code with logging and error handling
+[PASS] In-depth study produced
+[PASS] Reviewer-ready exports prepared
+
+====================================================
+7) SENIOR REVIEW PACKAGE
+====================================================
+Review artifacts available:
+- C:\Users\user\Desktop\Jasika\outputs\data_study_report.md
+- C:\Users\user\Desktop\Jasika\outputs\data_study_summary.json
+- C:\Users\user\Desktop\Jasika\csv\*.xlsx (full Excel package)
+
+====================================================
+8) FINAL CONCLUSION
+====================================================
+The pipeline is functionally complete and reproducible for IEEE-level experimentation. The data is ready for model training with Dataset B as the primary temporal benchmark. Dataset A remains a valid methodological contribution for data quality analysis but is not directly testable on 2023 due to TDS absence in the test-year source schema. A targeted 2023 extraction quality audit is recommended before final publication tables.
