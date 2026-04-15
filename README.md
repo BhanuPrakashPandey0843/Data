@@ -70,7 +70,7 @@ We use SHAP summary plots to visualize feature contributions. Hydrochemical para
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/your-username/groundwater-quality-ml.git
+   git clone https://github.com/BhanuPrakashPandey0843/Data.git
    cd groundwater-quality-ml
    ```
 
@@ -96,16 +96,7 @@ python scripts_run_lgbm.py
 python scripts_run_rf.py
 ```
 
-## Citation
-If you use this research in your work, please cite:
-```bibtex
-@article{groundwater2024,
-  title={Performance Comparison of Machine Learning Approaches for Groundwater Quality Assessment},
-  author={Jasika et al.},
-  journal={Machine Learning in Environmental Science},
-  year={2024}
-}
-```
+
 
 ## License
 Distributed under the MIT License. See `LICENSE` for more information.
