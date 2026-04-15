@@ -1,0 +1,5 @@
+{
+  "with_spatial_test_accuracy": 0.9136247460515106,
+  "without_spatial_test_accuracy": 0.9089717543744675,
+  "accuracy_difference": 0.004652991677043028
+}

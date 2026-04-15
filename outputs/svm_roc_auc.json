@@ -1,0 +1,7 @@
+{
+  "linear_train_ovr_macro": 0.9930069940141685,
+  "linear_test_ovr_macro": 0.9909305553861075,
+  "rbf_train_ovr_macro": 0.9949744505770886,
+  "rbf_test_ovr_macro": 0.9934731015031312,
+  "selected_model": "linear"
+}

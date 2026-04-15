@@ -63,6 +63,18 @@ def _compute_row_wqi(row: pd.Series) -> float:
     return weighted_sum / weight_sum
 
 
+def _row_weight_and_param_stats(row: pd.Series) -> tuple[int, float]:
+    params_used = 0
+    weight_sum = 0.0
+    for parameter in BIS_STANDARDS:
+        value = row.get(parameter, np.nan)
+        if pd.isna(value):
+            continue
+        params_used += 1
+        weight_sum += CPCB_WEIGHTS[parameter]
+    return params_used, weight_sum
+
+
 def _classify_wqi(wqi: float) -> float:
     if pd.isna(wqi):
         return np.nan
@@ -78,8 +90,20 @@ def _label_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     for parameter in BIS_STANDARDS:
         if parameter not in df.columns:
             df[parameter] = np.nan
+    stats = df.apply(_row_weight_and_param_stats, axis=1, result_type="expand")
+    stats.columns = ["_wqi_params_used", "_wqi_weight_sum"]
+    df = pd.concat([df, stats], axis=1)
     df["WQI"] = df.apply(_compute_row_wqi, axis=1)
     df["Label"] = df["WQI"].map(_classify_wqi)
+    LOGGER.info(
+        "WQI validation | rows=%d | params_used(min=%d, max=%d) | weight_sum(min=%.3f, max=%.3f)",
+        len(df),
+        int(df["_wqi_params_used"].min()) if len(df) else 0,
+        int(df["_wqi_params_used"].max()) if len(df) else 0,
+        float(df["_wqi_weight_sum"].min()) if len(df) else 0.0,
+        float(df["_wqi_weight_sum"].max()) if len(df) else 0.0,
+    )
+    df = df.drop(columns=["_wqi_params_used", "_wqi_weight_sum"])
     return df
 
 

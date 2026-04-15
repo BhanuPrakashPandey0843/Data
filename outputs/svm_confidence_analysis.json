@@ -1,0 +1,8 @@
+{
+  "confidence_threshold": 0.8,
+  "avg_confidence_correct": 0.9530687943468037,
+  "avg_confidence_incorrect": 0.7217080925894125,
+  "high_confidence_errors": 323,
+  "total_incorrect": 1062,
+  "selected_model": "linear"
+}

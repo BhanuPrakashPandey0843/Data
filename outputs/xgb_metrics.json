@@ -1,0 +1,239 @@
+{
+  "config": {
+    "train_path": "data\\processed\\final_train.parquet",
+    "test_path": "data\\processed\\final_test.parquet",
+    "outputs_dir": "outputs",
+    "random_state": 42,
+    "n_jobs": -1,
+    "cv_folds": 5,
+    "n_iter_tuning": 10,
+    "validation_size": 0.2,
+    "early_stopping_rounds": 50,
+    "confidence_threshold": 0.8,
+    "overfit_gap_target": 0.03
+  },
+  "class_distribution_train": {
+    "class_0_count": 10524,
+    "class_0_pct": 25.119942713927678,
+    "class_1_count": 17533,
+    "class_1_pct": 41.84986275211839,
+    "class_2_count": 13838,
+    "class_2_pct": 33.03019453395393
+  },
+  "best_params": {
+    "subsample": 0.8,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.1,
+    "n_estimators": 700,
+    "max_depth": 6,
+    "learning_rate": 0.1,
+    "gamma": 0.1,
+    "colsample_bytree": 1.0
+  },
+  "best_cv_f1_macro": 0.9535518780531721,
+  "best_iteration": 271,
+  "train_time_seconds": 6.938513299974147,
+  "train": {
+    "accuracy": 0.9884473087480606,
+    "precision_macro": 0.9884151723646748,
+    "recall_macro": 0.9892193554274845,
+    "f1_macro": 0.9888114155173641,
+    "classification_report": {
+      "0": {
+        "precision": 0.9887331944707441,
+        "recall": 0.99230330672748,
+        "f1-score": 0.9905150336716305,
+        "support": 10524.0
+      },
+      "1": {
+        "precision": 0.9890986287222445,
+        "recall": 0.9832316203730109,
+        "f1-score": 0.9861563983753789,
+        "support": 17533.0
+      },
+      "2": {
+        "precision": 0.9874136939010357,
+        "recall": 0.9921231391819627,
+        "f1-score": 0.9897628145050825,
+        "support": 13838.0
+      },
+      "accuracy": 0.9884473087480606,
+      "macro avg": {
+        "precision": 0.9884151723646748,
+        "recall": 0.9892193554274845,
+        "f1-score": 0.9888114155173641,
+        "support": 41895.0
+      },
+      "weighted avg": {
+        "precision": 0.988450294598395,
+        "recall": 0.9884473087480606,
+        "f1-score": 0.9884424913282512,
+        "support": 41895.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        10443,
+        81,
+        0
+      ],
+      [
+        119,
+        17239,
+        175
+      ],
+      [
+        0,
+        109,
+        13729
+      ]
+    ]
+  },
+  "test": {
+    "accuracy": 0.9346615112392687,
+    "precision_macro": 0.9357486662874184,
+    "recall_macro": 0.9402009623369931,
+    "f1_macro": 0.936178884373696,
+    "classification_report": {
+      "0": {
+        "precision": 0.8852996254681648,
+        "recall": 0.9955251381942617,
+        "f1-score": 0.9371825052657663,
+        "support": 3799.0
+      },
+      "1": {
+        "precision": 0.9297257227575982,
+        "recall": 0.9230203120400353,
+        "f1-score": 0.9263608833739567,
+        "support": 6794.0
+      },
+      "2": {
+        "precision": 0.9922206506364922,
+        "recall": 0.9020574367766824,
+        "f1-score": 0.9449932644813651,
+        "support": 4666.0
+      },
+      "accuracy": 0.9346615112392687,
+      "macro avg": {
+        "precision": 0.9357486662874184,
+        "recall": 0.9402009623369931,
+        "f1-score": 0.936178884373696,
+        "support": 15259.0
+      },
+      "weighted avg": {
+        "precision": 0.9377751748763715,
+        "recall": 0.9346615112392687,
+        "f1-score": 0.9347526542510883,
+        "support": 15259.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        3782,
+        17,
+        0
+      ],
+      [
+        490,
+        6271,
+        33
+      ],
+      [
+        0,
+        457,
+        4209
+      ]
+    ]
+  },
+  "roc_auc": {
+    "train_roc_auc_ovr_macro": 0.9994842362552246,
+    "test_roc_auc_ovr_macro": 0.9949398662270758
+  },
+  "confidence_analysis": {
+    "confidence_threshold": 0.8,
+    "avg_confidence_correct": 0.9670578837394714,
+    "avg_confidence_incorrect": 0.7516762614250183,
+    "high_confidence_errors": 420,
+    "total_incorrect": 997
+  },
+  "overfitting": {
+    "f1_gap_train_minus_test": 0.05263253114366806,
+    "target_gap": 0.03
+  },
+  "error_analysis": {
+    "train": {
+      "safe_predicted_as_unsafe": 0,
+      "unsafe_predicted_as_safe": 0
+    },
+    "test": {
+      "safe_predicted_as_unsafe": 0,
+      "unsafe_predicted_as_safe": 0
+    }
+  },
+  "feature_consistency": {
+    "xgb_top10": [
+      "NO3",
+      "TH",
+      "EC",
+      "F",
+      "Cl",
+      "SO4",
+      "Ca",
+      "Mg",
+      "Longitude",
+      "Latitude"
+    ],
+    "rf_perm_top10": [
+      "NO3",
+      "F",
+      "TH",
+      "EC",
+      "Cl",
+      "SO4",
+      "Mg",
+      "HCO3",
+      "Latitude",
+      "Ca"
+    ],
+    "xgb_rf_overlap": [
+      "Ca",
+      "Cl",
+      "EC",
+      "F",
+      "Latitude",
+      "Mg",
+      "NO3",
+      "SO4",
+      "TH"
+    ],
+    "xgb_rf_overlap_count": 9,
+    "lr_top10": [
+      "F",
+      "NO3",
+      "TH",
+      "Cl",
+      "SO4",
+      "EC",
+      "Na",
+      "Mg",
+      "Ca",
+      "pH"
+    ],
+    "xgb_lr_overlap": [
+      "Ca",
+      "Cl",
+      "EC",
+      "F",
+      "Mg",
+      "NO3",
+      "SO4",
+      "TH"
+    ],
+    "xgb_lr_overlap_count": 8
+  },
+  "spatial_comparison": {
+    "with_spatial_test_accuracy": 0.9346615112392687,
+    "without_spatial_test_accuracy": 0.9333508093584114,
+    "accuracy_difference": 0.0013107018808572457
+  }
+}

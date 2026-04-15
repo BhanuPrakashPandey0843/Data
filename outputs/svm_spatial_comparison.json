@@ -1,0 +1,9 @@
+{
+  "selected_model": "linear",
+  "with_spatial_test_accuracy": 0.9304017301264828,
+  "without_spatial_test_accuracy": 0.9268628350481682,
+  "with_spatial_test_f1_macro": 0.9311676282379245,
+  "without_spatial_test_f1_macro": 0.9277515396875996,
+  "accuracy_difference": 0.003538895078314508,
+  "f1_difference": 0.003416088550324936
+}
