@@ -1,8 +1,8 @@
 {
-  "with_spatial_test_accuracy": 0.9350547218035258,
-  "without_spatial_test_accuracy": 0.9331542040762828,
-  "with_spatial_test_f1_macro": 0.9366194797324859,
-  "without_spatial_test_f1_macro": 0.9346879186734177,
-  "accuracy_difference": 0.0019005177272429785,
-  "f1_difference": 0.0019315610590682208
+  "with_spatial_test_accuracy": 0.9355790025558687,
+  "without_spatial_test_accuracy": 0.9318435021954257,
+  "with_spatial_test_f1_macro": 0.9371220921793606,
+  "without_spatial_test_f1_macro": 0.9333924025196119,
+  "accuracy_difference": 0.0037355003604430115,
+  "f1_difference": 0.003729689659748736
 }

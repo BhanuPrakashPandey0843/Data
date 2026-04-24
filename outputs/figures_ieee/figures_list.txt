@@ -1,0 +1,23 @@
+Figure 1: Model Performance Comparison
+Comparison of Accuracy and F1-macro across all tested ML models on the 2023 test set.
+
+Figure 2: Confusion Matrix (LightGBM)
+Detailed classification performance for the best-performing model (LightGBM), showing both absolute counts and normalized rates.
+
+Figure 3: Feature Importance (Top 15)
+Ranking of hydrochemical parameters by their mean absolute SHAP values, identifying NO3 and TH as primary drivers.
+
+Figure 4: SHAP Summary Plot
+Beeswarm plot illustrating the directional impact of feature values on the classification probability for the 'Permissible' class.
+
+Figure 5: WQI Distribution Histogram
+Frequency distribution of the computed Water Quality Index for the 2023 dataset, with thresholds for Safe, Permissible, and Unsafe classes.
+
+Figure 6: Train vs Test Performance Gap
+Visualization of model generalization by showing the difference between training and testing F1-scores.
+
+Figure 7: Spatial Distribution Map
+Geospatial mapping of groundwater samples in 2023, color-coded by their predicted water quality class.
+
+Figure 8: Methodological Data Pipeline
+High-level architectural overview of the end-to-end research workflow from raw data to final evaluation.

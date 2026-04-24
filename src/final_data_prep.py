@@ -22,6 +22,8 @@ OUTLIER_RULES: dict[str, tuple[float, float]] = {
     "EC": (0.0, 10000.0),
     "NO3": (0.0, 500.0),
     "TDS": (0.0, 5000.0),
+    "Latitude": (5.0, 40.0),
+    "Longitude": (65.0, 100.0),
 }
 
 FINAL_FEATURES = [
@@ -154,6 +156,8 @@ def _write_final_audit_report(
         "  - EC: 0 to 10000",
         "  - NO3: 0 to 500",
         "  - TDS: 0 to 5000",
+        "  - Latitude: 5 to 40",
+        "  - Longitude: 65 to 100",
         "",
         "### Violations Before Handling",
         f"- Train (2019-2022): {json.dumps(outlier_before_train)}",

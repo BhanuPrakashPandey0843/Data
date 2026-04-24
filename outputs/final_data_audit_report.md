@@ -13,14 +13,16 @@
   - EC: 0 to 10000
   - NO3: 0 to 500
   - TDS: 0 to 5000
+  - Latitude: 5 to 40
+  - Longitude: 65 to 100
 
 ### Violations Before Handling
-- Train (2019-2022): {"pH": 0, "EC": 196, "NO3": 101, "TDS": 221}
-- Test (2023): {"pH": 0, "EC": 252, "NO3": 54, "TDS": 0}
+- Train (2019-2022): {"pH": 0, "EC": 196, "NO3": 101, "TDS": 221, "Latitude": 2353, "Longitude": 2358}
+- Test (2023): {"pH": 0, "EC": 252, "NO3": 54, "TDS": 0, "Latitude": 8, "Longitude": 3}
 
 ### Violations After Handling
-- Train (2019-2022): {"pH": 0, "EC": 0, "NO3": 0, "TDS": 0}
-- Test (2023): {"pH": 0, "EC": 0, "NO3": 0, "TDS": 0}
+- Train (2019-2022): {"pH": 0, "EC": 0, "NO3": 0, "TDS": 0, "Latitude": 0, "Longitude": 0}
+- Test (2023): {"pH": 0, "EC": 0, "NO3": 0, "TDS": 0, "Latitude": 0, "Longitude": 0}
 - Removed rows (train): 0
 - Removed rows (test): 0
 

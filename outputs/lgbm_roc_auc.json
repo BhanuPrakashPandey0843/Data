@@ -1,4 +1,4 @@
 {
-  "train_roc_auc_ovr_macro": 0.9995633731916108,
-  "test_roc_auc_ovr_macro": 0.9949377316223269
+  "train_roc_auc_ovr_macro": 0.9995472739635138,
+  "test_roc_auc_ovr_macro": 0.9949978752877447
 }
